@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Question For You ❤️</title>
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe6e6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #d6336c;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .yesBtn:hover {
+            transform: scale(1.1);
+        }
+
+        #hiddenMsg {
+            display: none;
+            margin-top: 30px;
+            color: #d6336c;
+            font-size: 2rem;
+            font-weight: bold;
+            animation: pop 0.6s ease;
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="question">Do you love me? ❤️</h1>
+
+    <div class="buttons">
+        <button class="yesBtn">Yes</button>
+        <button class="yesBtn">Yess kandha ❤️</button>
+        <button class="yesBtn">Yes,yes i love you</button>
+    </div>
+
+    <div id="hiddenMsg">
+        💖 I knew it! I love you too! 🥰 ❤️<br>
+        You just made my day! 🌹✨
+    </div>
+
+    <script>
+        const yesButtons = document.querySelectorAll('.yesBtn');
+        const hiddenMsg = document.getElementById('hiddenMsg');
+        const question = document.getElementById('question');
+
+        yesButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                question.innerHTML = "Awwww ❤️";
+                hiddenMsg.style.display = 'block';
+                document.querySelector('.buttons').style.display = 'none';
+            });
+        });
+    </script>
+
+</body>
+</html>
